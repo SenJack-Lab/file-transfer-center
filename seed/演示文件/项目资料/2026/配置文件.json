@@ -1,0 +1,6 @@
+{
+  "name": "lan-file-transfer-demo",
+  "version": "1.0.0",
+  "features": ["只读授权", "双向传输", "断点续传", "在线设备"],
+  "autoUploadAfterAuthorization": false
+}

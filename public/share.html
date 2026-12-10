@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>文件分享</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div><div class="small muted">LAN TRANSFER</div><h1 id="shareTitle">文件分享</h1></div>
+    <span class="badge" id="shareStateBadge"></span>
+  </header>
+
+  <div class="card" id="shareLock" hidden>
+    <b>此分享已设置密码</b>
+    <p class="muted small">请输入分享方提供的访问密码后查看文件。</p>
+    <div class="field"><label>访问密码</label><input id="sharePasswordInput" type="password" placeholder="请输入密码" autocomplete="current-password"></div>
+    <button class="btn primary wide" id="shareUnlockBtn">解锁分享</button>
+    <div class="task-error" id="shareLockError"></div>
+  </div>
+
+  <div class="card" id="shareMain" hidden>
+    <div class="row spread"><b id="shareMeta">正在读取…</b><span class="small muted" id="shareExpiry"></span></div>
+    <div class="hint" id="shareStatusHint"></div>
+    <div id="shareFiles" class="filelist" style="margin-top:10px"></div>
+    <button class="btn wide" id="shareRefresh">刷新状态</button>
+  </div>
+
+  <div class="card" id="shareError" hidden><div class="empty" id="shareErrorText"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/share.js"></script>
+</body>
+</html>

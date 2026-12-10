@@ -1,0 +1,18 @@
+[Unit]
+Description=LAN File Transfer (moved from mini server)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/lan-file-transfer
+EnvironmentFile=/home/hatch/workspace/lan-file-transfer/.env
+ExecStart=/usr/bin/node /home/hatch/workspace/lan-file-transfer/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+KillMode=control-group
+StandardOutput=append:/home/hatch/workspace/lan-file-transfer/service.log
+StandardError=append:/home/hatch/workspace/lan-file-transfer/service.log
+
+[Install]
+WantedBy=default.target
